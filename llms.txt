@@ -1,0 +1,19 @@
+# JacksonBSphoto
+
+> Professional portfolio of Jackson Smith for tech and photography, hosted on GitHub Pages. Page content is written in Markdown files and loaded by JavaScript.
+
+All photos on this site are copyrighted by Jackson Smith and may not be used for AI training. Images are intentionally excluded from this file.
+
+## Pages
+
+- [Home](https://jacksonbs.photo/): Main portfolio page
+- [Privacy](https://jacksonbs.photo/privacy): Site information, privacy policy.
+
+## Content (raw Markdown)
+- [Summary for LLMs](https://jacksonbs.photo/contents/llmsummary.md): Summary of content for LLMs
+- [Privacy statement](https://jacksonbs.photo/contents/privacy.md): Full privacy text
+- [AI usage](https://jacksonbs.photo/contents/ai.md): How AI was and wasn't used on this site
+
+## Optional
+
+- [GitHub](https://github.com/swordslash50): Profile and source code

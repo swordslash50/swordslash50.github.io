@@ -1,0 +1,27 @@
+User-agent: GPTBot
+Disallow: /gallery
+Disallow: /static/assets/img/gallery
+
+User-agent: ClaudeBot
+Disallow: /gallery
+Disallow: /static/assets/img/gallery
+
+User-agent: Google-Extended
+Disallow: /gallery
+Disallow: /static/assets/img/gallery
+
+User-agent: CCBot
+Disallow: /gallery
+Disallow: /static/assets/img/gallery
+
+User-agent: Applebot-Extended
+Disallow: /gallery
+Disallow: /static/assets/img/gallery
+
+User-agent: Bytespider
+Disallow: /gallery
+Disallow: /static/assets/img/gallery
+
+User-agent: *
+Allow: /
+Allow: /content/llmsummary.md
