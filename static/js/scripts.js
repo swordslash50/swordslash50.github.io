@@ -1,9 +1,11 @@
 
 const content_dir = 'contents/'
-const config_file = 'config.yml'
+function getConfigFile() {
+    return (document.body && document.body.dataset.config) || 'config.yml';
+}
 
 const allowedUrlProtocols = ['http:', 'https:', 'mailto:', 'tel:'];
-const configOnlyKeys = ['nav', 'sections', 'backgrounds', 'background-interval-ms', 'background-overlay'];
+const configOnlyKeys = ['nav', 'nav-links', 'sections', 'backgrounds', 'background-interval-ms', 'background-overlay'];
 
 function stringifyValue(value) {
     return value == null ? '' : value.toString();
@@ -86,6 +88,10 @@ function normalizeSections(sections) {
 }
 
 function getNavigationItems(yml) {
+    if (Array.isArray(yml['nav-links']) && yml['nav-links'].length > 0) {
+        return yml['nav-links'];
+    }
+
     const sections = normalizeSections(yml.sections);
     if (sections.length > 0) {
         return sections.map((section) => ({
@@ -227,8 +233,15 @@ function sanitizeMarkdownHtml(html) {
     const template = document.createElement('template');
     template.innerHTML = html;
 
-    template.content.querySelectorAll('script, style, iframe, object, embed, link, meta, base, form, input, button').forEach((node) => {
+    template.content.querySelectorAll('script, style, iframe, object, embed, link, meta, base, form, input').forEach((node) => {
         node.remove();
+    });
+    template.content.querySelectorAll('button').forEach((button) => {
+    if (!button.classList.contains('copy-btn')) {
+        button.remove();
+        return;
+    }
+    button.setAttribute('type', 'button');
     });
 
     template.content.querySelectorAll('*').forEach((node) => {
@@ -266,7 +279,7 @@ function typesetMath() {
 }
 
 function loadConfig() {
-    return fetch(content_dir + config_file)
+    return fetch(content_dir + getConfigFile())
         .then(response => response.text())
         .then(text => jsyaml.load(text) || {})
         .catch(error => {
@@ -350,3 +363,46 @@ window.addEventListener('DOMContentLoaded', event => {
         .finally(() => markSiteReady());
 
 }); 
+
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.copy-btn');
+  if (!btn) return;
+
+  const target = document.getElementById(btn.dataset.target);
+  if (!target) return;
+
+  try {
+    await navigator.clipboard.writeText(target.innerText);
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => (btn.textContent = original), 1500);
+  } catch (err) {
+    console.error('Copy failed:', err);
+  }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  const banner = document.getElementById('storage-notice');
+  if (!banner) return;
+
+  const KEY = 'storageNoticeDismissed';
+  let dismissed = false;
+
+  try {
+    dismissed = localStorage.getItem(KEY) === '1';
+  } catch {}
+
+  if (dismissed) {
+    banner.remove();
+    return;
+  }
+
+  banner.hidden = false;
+
+  banner.querySelector('.btn-close').addEventListener('click', () => {
+    banner.remove();
+    try {
+      localStorage.setItem(KEY, '1');
+    } catch {}
+  });
+});

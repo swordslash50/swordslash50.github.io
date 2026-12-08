@@ -1,0 +1,1 @@
+We do not track user data. This website stores two things on your device so far: a variable for your theme, and a variable of whether you closed the privacy popup or not. I will never introduce analytics or collect data on you. Privacy is important to me, and I don't believe that you should have to sacrifice it to look at my personal website.

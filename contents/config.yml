@@ -1,26 +1,31 @@
 title: JacksonbsPhoto
 page-top-title: JacksonBSPhoto
-top-section-bg-text: Photography Portfolio
+top-section-bg-text: Portfolio and Writings
 backgrounds:
   - static/assets/background/background_0.jpeg
   - static/assets/background/background_1.jpeg
+  - static/assets/background/background_2.jpeg
+  - static/assets/background/background_3.jpeg
 background-interval-ms: 7000
 background-overlay: 0.52
-copyright-text: '&copy; Jackson Smith 2026. All Rights Reserved. Website created from senli1073 template.'
+copyright-text: '&copy; JacksonBSPhoto 2026. All Rights Reserved.'
 github-link:
   text: Github
   href: https://github.com/swordslash50
 license-link:
   text: License
   href: https://github.com/swordslash50/swordslash50.github.io/blob/main/LICENSE
+privacy-link:
+  text: Privacy
+  href: /privacy
 sections:
   - id: home
     nav: HOME
     title: JacksonBSPhoto
     href: '#page-top' # Default to '#<id>' if not specified
   - id: publications
-    nav: TECH WRITINGS
-    title: Tech Writings
+    nav: INTERESTS
+    title: INTERESTS
     icon: bi-file-text-fill
   - id: awards
     nav: AWARDS
@@ -29,3 +34,6 @@ sections:
   - id: photos
     nav: PHOTOS
     title: PHOTOS
+  - id: contact
+    nav: CONTACT
+    title: CONTACT
