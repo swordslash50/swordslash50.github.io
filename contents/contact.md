@@ -5,7 +5,7 @@
   <button class="btn btn-sm btn-outline-primary copy-btn ms-2" data-target="email-text">Copy</button>
 </p>
 <p>
-  Discord: <span id="discord-text">swordslash50</span>
+  Discord: <span id="discord-text">swordslash50 </span>
   <button class="btn btn-sm btn-outline-primary copy-btn ms-2" data-target="discord-text">Copy</button>
 </p>
 
